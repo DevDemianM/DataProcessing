@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-6xl grid lg:grid-cols-2 gap-8 items-center">
+        <section class="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl shadow-blue-950/30">
+            <p class="text-sm uppercase tracking-[0.35em] text-cyan-400">Monitoreo Café IA</p>
+            <h1 class="mt-4 text-4xl font-black text-white">Tu centro de operaciones para datos, calidad y decisiones
+                inteligentes.</h1>
+        
+        </section>
+
+        <section class="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl shadow-cyan-950/30">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.35em] text-emerald-400">Acceso</p>
+                    <h2 class="text-3xl font-bold text-white">Bienvenido</h2>
+                </div>
+                <div class="rounded-full bg-slate-800/80 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slate-300">Flexible</div>
+            </div>
+
+            <div class="mb-6 rounded-3xl bg-slate-950/90 p-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="auth-mode-btn rounded-2xl bg-cyan-400 text-slate-950 px-4 py-3 text-sm font-semibold transition" data-mode="login">Ingresar</button>
+                    <button type="button" class="auth-mode-btn rounded-2xl bg-slate-800 text-slate-200 px-4 py-3 text-sm font-semibold transition" data-mode="register">Registrarse</button>
+                </div>
+            </div>
+
+            <form id="auth-form" data-mode="login" class="space-y-5">
+                <div class="space-y-2">
+                    <label for="email" class="text-sm font-medium text-slate-300">Correo electrónico</label>
+                    <input id="email" type="email" placeholder="tu@correo.com" required
+                        class="w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 outline-none transition focus:border-cyan-400" />
+                </div>
+                <div class="space-y-2">
+                    <label for="password" class="text-sm font-medium text-slate-300">Contraseña</label>
+                    <input id="password" type="password" placeholder="••••••••" required
+                        class="w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-100 outline-none transition focus:border-cyan-400" />
+                </div>
+                <p id="auth-mode-text" class="text-sm text-slate-400">Ingresa con tu cuenta para acceder al dashboard.</p>
+                <button id="auth-submit" type="submit"
+                    class="w-full rounded-2xl bg-cyan-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300">Iniciar sesión</button>
+            </form>
+
+        </section>
+    </div>
+</div>
+{% endblock %}

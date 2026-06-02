@@ -1,0 +1,12 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+#records-body tr:hover {
+    background: rgba(15, 23, 42, 0.78);
+}
+
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}

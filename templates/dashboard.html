@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-screen bg-[radial-gradient(circle_at_top,_#111827_0%,_#020617_55%,_#020617_100%)] text-slate-100">
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+            <div>
+                <p class="text-xs uppercase tracking-[0.35em] text-cyan-400">Monitoreo Café IA</p>
+                <h1 class="mt-1 text-2xl font-black">Dashboard del Café</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <span
+                    class="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-100">Usuario:
+                    {{ user.email }}</span>
+                <a href="{{ url_for('logout') }}"
+                    class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200 hover:border-rose-400/60 hover:bg-rose-500/10">Cerrar
+                    sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-8">
+        <section class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl shadow-cyan-950/30">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.35em] text-emerald-400">Panel operativo</p>
+                    <p class="mt-1 text-sm text-slate-400">Registra y analiza tus datos desde un tablero profesional.</p>
+                    <button data-tab="dashboard"
+                        class="tab-btn rounded-2xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950">Dashboard
+                        del Café</button>
+                    <button data-tab="ia"
+                        class="tab-btn rounded-2xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100">Laboratorio
+                        de IA</button>
+                </div>
+            </div>
+
+            <div id="tab-dashboard" class="mt-6 space-y-6">
+                <div>
+ 
+                </div>
+
+                <div class="grid gap-6">
+                    <form id="record-form" class="rounded-3xl border border-slate-800 bg-slate-950/80 p-6">
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <label class="block text-sm text-slate-300">Variable
+                                <select id="nombre_variable"
+                                    class="mt-1 w-full rounded-2xl border border-slate-700 bg-slate-800 px-4 py-3 text-slate-100 focus:border-cyan-400">
+                                    <option>Temperatura Masa Café</option>
+                                    <option>Humedad Ambiente</option>
+                                    <option>Temperatura Secado</option>
+                                </select>
+                            </label>
+                            <label class="block text-sm text-slate-300">Valor numérico
+                                <input id="valor_numerico" type="number" step="0.01"
+                                    class="mt-1 w-full rounded-2xl border border-slate-700 bg-slate-800 px-4 py-3 text-slate-100 focus:border-cyan-400"
+                                    required />
+                            </label>
+                            <label class="block text-sm text-slate-300 md:col-span-2">Estado observado
+                                <input id="estado_observado" type="text"
+                                    class="mt-1 w-full rounded-2xl border border-slate-700 bg-slate-800 px-4 py-3 text-slate-100 focus:border-cyan-400"
+                                    placeholder="Ej. seco, húmedo, riesgo alto" required />
+                            </label>
+                        </div>
+                        <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+                            <button type="submit"
+                                class="flex-1 rounded-2xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-300">Guardar registro</button>
+                            <button type="reset"
+                                class="flex-1 rounded-2xl border border-slate-700 bg-slate-800 px-5 py-3 text-slate-200 hover:border-slate-500">Limpiar</button>
+                        </div>
+                        <p class="mt-6 text-sm text-slate-400">Registra cada medición para obtener análisis precisos en el laboratorio de IA.</p>
+                    </form>
+                </div>
+
+                <section class="rounded-3xl border border-slate-800 bg-slate-950/80 p-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <h3 class="text-lg font-semibold text-white">Tabla de datos</h3>
+                        <button id="reload-records"
+                            class="rounded-2xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm text-slate-100 hover:border-cyan-400/60">Recargar</button>
+                    </div>
+                    <div class="mt-4 overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-800 text-sm">
+                            <thead class="text-left text-slate-300">
+                                <tr>
+                                    <th class="px-3 py-3">Variable</th>
+                                    <th class="px-3 py-3">Valor</th>
+                                    <th class="px-3 py-3">Estado</th>
+                                    <th class="px-3 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="records-body" class="divide-y divide-slate-800 text-slate-100"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="tab-ia" class="mt-6 hidden">
+                <div>
+                    <h3 class="text-lg font-semibold text-white">ETAPA 3 y 4: TRANSFORMACIÓN DEL DATO EN CONOCIMIENTO CON IA</h3>
+                    <p class="text-sm text-slate-300">Convierte tus registros en decisiones claras con un informe visual y recomendaciones.</p>
+                </div>
+
+                <div class="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+                    <section class="rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/20">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h4 class="text-base font-semibold text-white">Laboratorio de IA</h4>
+                                <p class="mt-2 text-sm text-slate-300">Analiza tus valores y recibe recomendaciones ejecutables.</p>
+                            </div>
+                            <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-200">IA Avanzada</span>
+                        </div>
+                        <button id="ai-run"
+                            class="mt-6 inline-flex items-center justify-center rounded-2xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300">Procesar y Transformar con IA</button>
+                        <div class="mt-6 rounded-3xl border border-slate-800 bg-slate-900/90 p-5">
+                            <p class="text-sm font-semibold text-slate-200">Resultados rápidos</p>
+                            <ul class="mt-4 space-y-3 text-slate-300">
+                                <li class="flex items-center gap-3"><span class="inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400"></span>Visión por variable</li>
+                                <li class="flex items-center gap-3"><span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>Acciones recomendadas</li>
+                                <li class="flex items-center gap-3"><span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400"></span>Circunstancias críticas</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-lg shadow-slate-950/20">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.35em] text-cyan-300">Reporte AI</p>
+                                <h4 class="mt-2 text-lg font-semibold text-white">Síntesis y recomendaciones</h4>
+                            </div>
+                        </div>
+                        <div id="ai-summary" class="mt-5 min-h-[128px] rounded-3xl bg-slate-900/90 p-5 text-sm leading-6 text-slate-200">Pulsa "Procesar y Transformar con IA" para obtener un resumen de riesgos y recomendaciones.</div>
+                        <div class="mt-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-5">
+                            <h5 class="text-sm font-semibold text-white">Información relevante</h5>
+                            <ul id="ai-highlights" class="mt-4 space-y-3 text-slate-300"><li class="rounded-2xl bg-slate-800/80 px-4 py-3 text-slate-400">Aquí aparecerán los puntos clave del análisis.</li></ul>
+                        </div>
+                        <div class="mt-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-5">
+                            <h5 class="text-sm font-semibold text-white">Riesgos clave</h5>
+                            <ul id="ai-risks" class="mt-4 space-y-3 text-slate-300"></ul>
+                        </div>
+                        <div class="mt-5 rounded-3xl border border-slate-800 bg-slate-900/90 p-5">
+                            <h5 class="text-sm font-semibold text-white">Recomendaciones</h5>
+                            <ul id="ai-recommendations" class="mt-4 space-y-3 text-slate-300"></ul>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
